@@ -63,7 +63,10 @@ if [ -d $TOPDIR/KIWI ]; then
       SUFFIX=".docker${SUFFIX}"
   fi
 else
-  PKG_NAME=$(echo $IMAGE | sed "s@-$CONTAINER_TAG.$ARCH-$PKG_RELEASE.*@@g")
+  PKG_NAME=$( cat $IMAGE_DIR/*.containerinfo | jq -r '.name //  empty')
+  if [ -z "$PKG_NAME" ]; then
+    PKG_NAME=$(echo $IMAGE | sed "s@-$CONTAINER_TAG.$ARCH-$PKG_RELEASE.*@@g")
+  fi
   # only usable on kiwi build
   CONTAINER_RAW="$PKG_NAME"
   PREFIX="${PKG_NAME}-${CONTAINER_TAG}.${ARCH}-${PKG_RELEASE}"
